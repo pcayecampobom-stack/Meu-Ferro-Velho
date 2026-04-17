@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Represents a vehicle in the inventory which acts as a folder for parts.",
+      "type": "object",
+      "properties": {
+        "brand": { "type": "string", "description": "Vehicle brand" },
+        "model": { "type": "string", "description": "Vehicle model" },
+        "year": { "type": "integer", "description": "Vehicle manufacturing year" },
+        "color": { "type": "string", "description": "Vehicle color" },
+        "plate": { "type": "string", "description": "Vehicle license plate (optional)" },
+        "internalCode": { "type": "string", "description": "Mandatory internal identification code" },
+        "createdAt": { "type": "integer", "format": "timestamp" },
+        "createdBy": { "type": "string", "description": "User UID who added the vehicle" }
+      },
+      "required": ["brand", "model", "internalCode", "createdAt", "createdBy"]
+    },
+    "Part": {
+      "title": "Part",
+      "description": "A piece belonging to a specific vehicle.",
+      "type": "object",
+      "properties": {
+        "vehicleId": { "type": "string", "description": "ID of the parent vehicle" },
+        "name": { "type": "string", "description": "Name of the part (optional)" },
+        "internalCode": { "type": "string", "description": "Mandatory internal identification code" },
+        "photos": { "type": "array", "items": { "type": "string" }, "description": "List of photo URLs" },
+        "notes": { "type": "string", "description": "Additional notes" },
+        "status": { "type": "string", "enum": ["available", "sold", "reserved"] },
+        "category": { "type": "string", "enum": ["Motor", "Lataria", "Elétrica", "Interior", "Outros"] },
+        "createdAt": { "type": "integer", "format": "timestamp" },
+        "createdBy": { "type": "string", "description": "User UID who added the part" }
+      },
+      "required": ["vehicleId", "internalCode", "photos", "status", "category", "createdAt", "createdBy"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "A record of a sold part for cash register tracking.",
+      "type": "object",
+      "properties": {
+        "partId": { "type": "string" },
+        "partCode": { "type": "string" },
+        "userId": { "type": "string", "description": "UID of the employee who sold the part" },
+        "value": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["pix", "dinheiro", "cartão"] },
+        "date": { "type": "integer", "format": "timestamp" },
+        "employeeName": { "type": "string" }
+      },
+      "required": ["partId", "partCode", "userId", "value", "paymentMethod", "date", "employeeName"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User specific data and permissions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "isAdmin": { "type": "boolean" },
+        "hasEnteredUploadCode": { "type": "boolean" }
+      },
+      "required": ["uid", "displayName", "email", "isAdmin", "hasEnteredUploadCode"]
+    }
+  },
+  "firestore": {
+    "/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "Main collection for vehicles."
+    },
+    "/parts/{partId}": {
+      "schema": { "$ref": "#/entities/Part" },
+      "description": "Main collection for parts."
+    },
+    "/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "Main collection for sales records."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles collection."
+    }
+  }
+}

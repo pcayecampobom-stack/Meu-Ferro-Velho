@@ -1,0 +1,17 @@
+{
+  "name": "Meu Ferro Velho 0720",
+  "short_name": "Ferro Velho",
+  "description": "Gestão de Autopeças e Estoque",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#F97316",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/isometric/512/car.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

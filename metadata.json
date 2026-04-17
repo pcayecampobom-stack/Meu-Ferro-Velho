@@ -1,0 +1,8 @@
+{
+  "name": "Meu Ferro Velho 0720 - Gestão de Autopeças",
+  "description": "Sistema profissional para gestão de estoque de desmanche veicular, com cadastro de veículos, peças, controle de caixa e busca rápida.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": []
+}
